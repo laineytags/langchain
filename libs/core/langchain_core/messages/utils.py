@@ -42,7 +42,7 @@ from langchain_core.messages.system import SystemMessage, SystemMessageChunk
 from langchain_core.messages.tool import ToolCall, ToolMessage, ToolMessageChunk
 
 if TYPE_CHECKING:
-    from langchain_text_splitters import TextSplitter
+    from langchain_core.text_splitters import TextSplitter
 
     from langchain_core.language_models import BaseLanguageModel
     from langchain_core.prompt_values import PromptValue
@@ -905,7 +905,7 @@ def trim_messages(
         raise ValueError(msg)
 
     try:
-        from langchain_text_splitters import TextSplitter
+        from langchain_core.text_splitters import TextSplitter
     except ImportError:
         text_splitter_fn: Optional[Callable] = cast("Optional[Callable]", text_splitter)
     else:
