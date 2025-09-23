@@ -9,6 +9,14 @@ TEST_FILE ?= tests/unit_tests/
 .EXPORT_ALL_VARIABLES:
 UV_FROZEN = true
 
+coverage:
+	env \
+	-u LANGCHAIN_TRACING_V2 \
+	-u LANGCHAIN_API_KEY \
+	-u LANGSMITH_TRACING \
+	-u LANGCHAIN_PROJECT \
+	uv run --group test pytest --cov=langchain_core --cov-report=term-missing:skip-covered --cov-report=html --disable-socket --allow-unix-socket $(TEST_FILE)
+
 test tests:
 	env \
 	-u LANGCHAIN_TRACING_V2 \
@@ -73,6 +81,7 @@ benchmark:
 
 help:
 	@echo '----'
+	@echo 'coverage                     - run unit tests with coverage'
 	@echo 'format                       - run code formatters'
 	@echo 'lint                         - run linters'
 	@echo 'test                         - run unit tests'
