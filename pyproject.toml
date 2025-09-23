@@ -15,7 +15,6 @@ repository = "https://www.github.com/langchain-ai/langchain"
 lint = ["ruff<0.13,>=0.12.2"]
 dev = [
     "langchain-core",
-    "langchain-text-splitters",
     "langchain-community",
     "langchain",
     "langchain-openai",
